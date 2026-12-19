@@ -6,9 +6,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
 	APPLY_PATCH_FREEFORM_DESCRIPTION,
 	APPLY_PATCH_LARK_GRAMMAR,
-	type ApplyPatchExtensionAPI,
 	applyPatch,
 	applyPatchDetailed,
+	type ApplyPatchExtensionAPI,
 	createApplyPatchTool,
 	extractPatchedPaths,
 	type FreeformToolFormat,
@@ -1034,11 +1034,7 @@ EOF`;
 		expect(failureCount === 0 || failureCount === 1).toBe(true);
 		await expect(readFile(path.join(directory, "source.txt"), "utf-8")).rejects.toMatchObject({ code: "ENOENT" });
 		const destination = await readFile(path.join(directory, "destination.txt"), "utf-8");
-		if (failureCount === 0) {
-			expect(destination).toBe("FIRST\nSECOND\n");
-		} else {
-			expect(destination).toBe("FIRST\nsecond\n");
-		}
+		expect(destination).toBe(failureCount === 0 ? "FIRST\nSECOND\n" : "FIRST\nsecond\n");
 	});
 
 	it("#given successful patch write #when applying patch #then atomic temp files are cleaned", async () => {

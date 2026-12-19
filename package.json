@@ -38,9 +38,10 @@
 		"test": "vitest --run",
 		"test:watch": "vitest",
 		"typecheck": "tsc --noEmit",
-		"lint": "bun lint --no-script --deny-warnings src test && bun fmt --no-script --check src test",
-		"lint:fix": "bun lint --no-script --fix src test && bun fmt --no-script src test",
-		"check": "tsc --noEmit && bun run lint"
+		"lint": "bun lint --no-script --type-aware --deny-warnings src test && bun fmt --no-script --check src test",
+		"lint:fix": "bun lint --no-script --type-aware --deny-warnings --fix src test && bun fmt --no-script src test",
+		"test:lint": "bun test/lint-fixtures.ts",
+		"check": "tsc --noEmit && bun run lint && bun run test:lint"
 	},
 	"peerDependencies": {
 		"@earendil-works/pi-agent-core": ">=0.87.1",

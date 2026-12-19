@@ -1,17 +1,176 @@
 {
-	"plugins": [
-		"typescript",
-		"unicorn",
-		"oxc"
-	],
+	"plugins": ["typescript", "unicorn", "oxc", "vitest", "import"],
 	"categories": {
 		"correctness": "error"
 	},
 	"rules": {
+		"array-callback-return": "error",
+		"default-case-last": "error",
+		"eqeqeq": [
+			"error",
+			"always",
+			{
+				"null": "ignore"
+			}
+		],
+		"import/namespace": "error",
+		"import/no-duplicates": "error",
+		"no-array-constructor": "error",
+		"no-case-declarations": "error",
+		"no-cond-assign": ["error", "always"],
+		"no-constructor-return": "error",
 		"no-control-regex": "off",
+		"no-dupe-args": "error",
+		"no-empty": "error",
+		"no-extra-label": "error",
+		"no-fallthrough": "error",
+		"no-inner-declarations": "error",
+		"no-label-var": "error",
+		"no-labels": [
+			"error",
+			{
+				"allowLoop": true
+			}
+		],
+		"no-lone-blocks": "error",
+		"no-multi-assign": "error",
+		"no-new-wrappers": "error",
+		"no-octal-escape": "error",
+		"no-proto": "error",
+		"no-prototype-builtins": "error",
+		"no-regex-spaces": "error",
+		"no-restricted-syntax": [
+			"error",
+			{
+				"selector": ":not(ForOfStatement, ForInStatement) > VariableDeclaration:not([declare=true]) > VariableDeclarator[init=null] > Identifier.id:not([typeAnnotation])",
+				"message": "Add a type or initializer to avoid implicit any."
+			},
+			{
+				"selector": ":not(ExpressionStatement, ArrowFunctionExpression, ForStatement, SequenceExpression) > AssignmentExpression",
+				"message": "Do not assign within an expression."
+			},
+			{
+				"selector": "MemberExpression > Identifier.object[name='arguments']",
+				"message": "Use rest parameters instead of arguments."
+			},
+			{
+				"selector": ":not(MethodDefinition, Property[method=true], Property[kind='get'], Property[kind='set']) > FunctionExpression[id=null][generator=false]:not(:has(ThisExpression))",
+				"message": "Use an arrow for an anonymous function without this."
+			},
+			{
+				"selector": ":matches(MethodDefinition, PropertyDefinition)[static=true] :matches(ThisExpression, Super), StaticBlock :matches(ThisExpression, Super)",
+				"message": "Avoid this and super in static contexts."
+			},
+			{
+				"selector": "Program:has(ImportDeclaration[source.value=\"vitest\"]) > :matches(ExportNamedDeclaration, ExportDefaultDeclaration, ExportAllDeclaration)",
+				"message": "Move exports out of test files."
+			},
+			{
+				"selector": ":matches(ForStatement, ForInStatement, ForOfStatement, WhileStatement, DoWhileStatement) > BlockStatement.body > ContinueStatement:last-child:not([label])",
+				"message": "Remove the redundant final continue."
+			},
+			{
+				"selector": "Property[computed=false] > Literal.key[raw=/^0[xXoObB]|^[0-9]+_/]",
+				"message": "Use simple decimal property keys."
+			},
+			{
+				"selector": "TaggedTemplateExpression[tag.object.name=\"String\"][tag.property.name=\"raw\"] > TemplateLiteral:not(:has(TemplateElement[value.raw=/\\\\/]))",
+				"message": "String.raw is unnecessary without escape sequences."
+			},
+			{
+				"selector": "BinaryExpression[operator=/^[!=]==?$/]:has(> CallExpression[callee.property.name=\"toLowerCase\"]) > Literal[value=/[A-Z]/], BinaryExpression[operator=/^[!=]==?$/]:has(> CallExpression[callee.property.name=\"toUpperCase\"]) > Literal[value=/[a-z]/]",
+				"message": "Match the case of the converted string."
+			},
+			{
+				"selector": "TSEnumDeclaration",
+				"message": "Use a union of literal types instead of an enum."
+			}
+		],
+		"no-return-assign": ["error", "always"],
+		"no-script-url": "error",
+		"no-self-compare": "error",
+		"no-sequences": [
+			"error",
+			{
+				"allowInParentheses": false
+			}
+		],
+		"no-template-curly-in-string": "error",
+		"no-undef-init": "error",
+		"no-unneeded-ternary": "error",
+		"no-unused-vars": [
+			"error",
+			{
+				"args": "all",
+				"argsIgnorePattern": "^_"
+			}
+		],
+		"no-useless-constructor": "error",
+		"no-var": "error",
+		"oxc/approx-constant": "error",
+		"oxc/misrefactored-assign-op": "error",
+		"oxc/no-accumulating-spread": "error",
+		"oxc/no-const-enum": "error",
+		"prefer-arrow-callback": "error",
 		"prefer-const": "error",
+		"prefer-exponentiation-operator": "error",
+		"prefer-numeric-literals": "error",
+		"prefer-regex-literals": "error",
+		"prefer-rest-params": "error",
+		"prefer-template": "error",
+		"radix": "error",
+		"sort-imports": ["error", { "ignoreDeclarationSort": true, "ignoreCase": true }],
+		"strict": "error",
+		"typescript/adjacent-overload-signatures": "error",
+		"typescript/ban-ts-comment": [
+			"error",
+			{
+				"ts-expect-error": true
+			}
+		],
+		"typescript/consistent-type-exports": "error",
+		"typescript/consistent-type-imports": "error",
+		"typescript/no-empty-object-type": [
+			"error",
+			{
+				"allowInterfaces": "always"
+			}
+		],
 		"typescript/no-explicit-any": "error",
+		"typescript/no-import-type-side-effects": "error",
+		"typescript/no-invalid-void-type": [
+			"error",
+			{
+				"allowAsThisParameter": true
+			}
+		],
 		"typescript/no-non-null-assertion": "error",
-		"typescript/consistent-type-imports": "error"
+		"typescript/no-redeclare": "error",
+		"typescript/no-unnecessary-type-constraint": "error",
+		"typescript/no-unsafe-function-type": "error",
+		"typescript/no-use-before-define": [
+			"error",
+			{
+				"functions": false,
+				"typedefs": false,
+				"ignoreTypeReferences": true
+			}
+		],
+		"typescript/prefer-function-type": "error",
+		"typescript/prefer-literal-enum-member": "error",
+		"typescript/prefer-optional-chain": "error",
+		"unicorn/new-for-builtins": "error",
+		"unicorn/no-document-cookie": "error",
+		"unicorn/no-instanceof-array": "error",
+		"unicorn/no-static-only-class": "error",
+		"unicorn/no-useless-switch-case": "error",
+		"unicorn/prefer-array-flat": "error",
+		"unicorn/prefer-array-flat-map": "error",
+		"unicorn/prefer-array-index-of": "error",
+		"unicorn/prefer-date-now": "error",
+		"unicorn/prefer-number-properties": "error",
+		"vitest/no-disabled-tests": "error",
+		"vitest/no-duplicate-hooks": "error",
+		"vitest/no-focused-tests": "error"
 	}
 }

@@ -613,7 +613,7 @@ export function formatPatchPreview(
 
 function getApplyPatchRenderState(toolCallId: string, cwd: string, patchText: string): ApplyPatchRenderState {
 	const existing = applyPatchRenderStates.get(toolCallId);
-	if (existing && existing.cwd === cwd && existing.patchText === patchText) {
+	if (existing?.cwd === cwd && existing.patchText === patchText) {
 		return existing;
 	}
 
@@ -906,7 +906,7 @@ function formatPendingPatchPaths(patchText: string): string {
 async function createPatchPreview(cwd: string, hunks: ParsedPatch[]): Promise<ApplyPatchPreview> {
 	const files: ApplyPatchPreviewFile[] = [];
 	for (const hunk of hunks) {
-		const absolutePath = await resolvePatchPath(cwd, hunk.filePath);
+		const absolutePath = resolvePatchPath(cwd, hunk.filePath);
 		if (hunk.type === "add") {
 			const oldContent = await readExistingFileForPreview(absolutePath);
 			const diff = createPatchDiff(oldContent, hunk.content);
@@ -925,7 +925,7 @@ async function createPatchPreview(cwd: string, hunks: ParsedPatch[]): Promise<Ap
 		const newContent =
 			hunk.chunks.length === 0 ? oldContent : replaceChunks(oldContent, hunk.filePath, hunk.chunks).content;
 		if (hunk.movePath) {
-			await resolvePatchPath(cwd, hunk.movePath);
+			resolvePatchPath(cwd, hunk.movePath);
 		}
 		const diff = createPatchDiff(oldContent, newContent);
 		const file = { filePath: hunk.filePath, operation: "update", ...diff } satisfies ApplyPatchPreviewFile;
@@ -1166,9 +1166,8 @@ async function applySingleHunk(
 	cwd: string,
 	hunk: ParsedPatch,
 ): Promise<{ summary: string; appliedFile: string; fuzz: number }> {
-	const absolutePath = await resolvePatchPath(cwd, hunk.filePath);
-	const absoluteMovePath =
-		hunk.type === "update" && hunk.movePath ? await resolvePatchPath(cwd, hunk.movePath) : undefined;
+	const absolutePath = resolvePatchPath(cwd, hunk.filePath);
+	const absoluteMovePath = hunk.type === "update" && hunk.movePath ? resolvePatchPath(cwd, hunk.movePath) : undefined;
 	const mutationPaths = absoluteMovePath ? [absolutePath, absoluteMovePath] : [absolutePath];
 
 	return withPatchFileMutationQueues(mutationPaths, async () => {
