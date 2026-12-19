@@ -1,5 +1,6 @@
 import { resolveGrammarConstrainedSampling } from "@earendil-works/pi-ai/api/constrained-sampling";
 import { describe, expect, it } from "vitest";
+
 import { APPLY_PATCH_LARK_GRAMMAR, createApplyPatchTool } from "../src/index.js";
 
 describe("apply_patch grammar tool", () => {

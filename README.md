@@ -69,7 +69,11 @@ npm pack --dry-run
 pi -e ./src/index.ts
 ```
 
-Development and CI use Bun 1.4.4. `package-lock.json` is kept alongside `bun.lock` so `npm ci && npm test` keeps working for npm consumers.
+Development and CI use Bun 1.5.0. `package-lock.json` is kept alongside `bun.lock` so `npm ci && npm test` keeps working for npm consumers.
+
+`bun run check` runs TypeScript 7.1.2, type-aware `bun lint`, `bun fmt --check`, and `bun run test:lint`. The fixture check verifies diagnostics, not just nonzero exits. Use `bun run lint:fix` to apply safe fixes and format `src` and `test`.
+
+The built-in linter reads `.oxlintrc.json`. Its `correctness` category alone does not cover the previous recommended rules. Explicit rules and syntax selectors cover additional cases such as loose equality, assignments in expressions, implicit `any` declarations and focused tests. Type-only imports, `const` where possible, no explicit `any` and no non-null assertions remain mandatory. Bare Node imports, bracketed literal keys, control characters in regexes and empty interfaces remain allowed.
 
 The test suite uses vitest. TypeScript is strict, Node-only, and uses ESM imports with `.js` suffixes.
 

@@ -6,7 +6,7 @@
 
 ## Verification
 
-- [ ] `bun run check` (typecheck + biome)
+- [ ] `bun run check` (typecheck + Bun lint/fmt)
 - [ ] `bun run test` (unit tests)
 - [ ] `npm pack --dry-run` (release sanity)
 - [ ] `pi -e ./src/index.ts` smoke-tested locally, if behavior changed

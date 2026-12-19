@@ -1,5 +1,6 @@
 import { mkdir, readFile, realpath, rm, stat } from "node:fs/promises";
 import path from "node:path";
+
 import type { AgentToolResult } from "@earendil-works/pi-agent-core";
 import type { Model } from "@earendil-works/pi-ai";
 import {
@@ -13,6 +14,7 @@ import {
 import { Box, Container, Spacer, Text } from "@earendil-works/pi-tui";
 import * as Diff from "diff";
 import { Type } from "typebox";
+
 import { type ContextLineIndex, type LineReplacement, replacementsAroundContext, SourceText } from "./line-endings.js";
 import { writeFileAtomic } from "./write-file-atomic.js";
 
@@ -611,7 +613,7 @@ export function formatPatchPreview(
 
 function getApplyPatchRenderState(toolCallId: string, cwd: string, patchText: string): ApplyPatchRenderState {
 	const existing = applyPatchRenderStates.get(toolCallId);
-	if (existing && existing.cwd === cwd && existing.patchText === patchText) {
+	if (existing?.cwd === cwd && existing.patchText === patchText) {
 		return existing;
 	}
 
@@ -904,7 +906,7 @@ function formatPendingPatchPaths(patchText: string): string {
 async function createPatchPreview(cwd: string, hunks: ParsedPatch[]): Promise<ApplyPatchPreview> {
 	const files: ApplyPatchPreviewFile[] = [];
 	for (const hunk of hunks) {
-		const absolutePath = await resolvePatchPath(cwd, hunk.filePath);
+		const absolutePath = resolvePatchPath(cwd, hunk.filePath);
 		if (hunk.type === "add") {
 			const oldContent = await readExistingFileForPreview(absolutePath);
 			const diff = createPatchDiff(oldContent, hunk.content);
@@ -923,7 +925,7 @@ async function createPatchPreview(cwd: string, hunks: ParsedPatch[]): Promise<Ap
 		const newContent =
 			hunk.chunks.length === 0 ? oldContent : replaceChunks(oldContent, hunk.filePath, hunk.chunks).content;
 		if (hunk.movePath) {
-			await resolvePatchPath(cwd, hunk.movePath);
+			resolvePatchPath(cwd, hunk.movePath);
 		}
 		const diff = createPatchDiff(oldContent, newContent);
 		const file = { filePath: hunk.filePath, operation: "update", ...diff } satisfies ApplyPatchPreviewFile;
@@ -1164,9 +1166,8 @@ async function applySingleHunk(
 	cwd: string,
 	hunk: ParsedPatch,
 ): Promise<{ summary: string; appliedFile: string; fuzz: number }> {
-	const absolutePath = await resolvePatchPath(cwd, hunk.filePath);
-	const absoluteMovePath =
-		hunk.type === "update" && hunk.movePath ? await resolvePatchPath(cwd, hunk.movePath) : undefined;
+	const absolutePath = resolvePatchPath(cwd, hunk.filePath);
+	const absoluteMovePath = hunk.type === "update" && hunk.movePath ? resolvePatchPath(cwd, hunk.movePath) : undefined;
 	const mutationPaths = absoluteMovePath ? [absolutePath, absoluteMovePath] : [absolutePath];
 
 	return withPatchFileMutationQueues(mutationPaths, async () => {
