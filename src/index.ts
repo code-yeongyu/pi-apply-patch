@@ -1,5 +1,6 @@
 import { mkdir, readFile, realpath, rm, stat } from "node:fs/promises";
 import path from "node:path";
+
 import type { AgentToolResult } from "@earendil-works/pi-agent-core";
 import type { Model } from "@earendil-works/pi-ai";
 import {
@@ -13,6 +14,7 @@ import {
 import { Box, Container, Spacer, Text } from "@earendil-works/pi-tui";
 import * as Diff from "diff";
 import { Type } from "typebox";
+
 import { type ContextLineIndex, type LineReplacement, replacementsAroundContext, SourceText } from "./line-endings.js";
 import { writeFileAtomic } from "./write-file-atomic.js";
 
